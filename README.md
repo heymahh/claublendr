@@ -61,6 +61,8 @@ O Claublendr não pede senha nem chave. Ele usa o login do Claude Code, o progra
 
 Você só faz isso uma vez. O login fica guardado pelo próprio Claude Code no seu computador, nunca no plugin nem no arquivo do Blender. Se você já usa o Claude Code e está logado nele, o Claublendr já funciona sem nenhum passo.
 
+Para sair da conta ou trocar de conta, abra a engrenagem ⚙ no topo da janela e clique em **Sair da conta**. Na barra lateral do Blender, a conta conectada aparece embaixo do botão da janela, com um botão **Sair**. Depois é só clicar em **Entrar** de novo.
+
 Mais detalhes e solução de problemas na [documentação do Claude Code](https://code.claude.com/docs/en/setup).
 
 ## Como funciona

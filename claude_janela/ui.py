@@ -172,7 +172,9 @@ class CLAUDEJANELA_PT_panel(bpy.types.Panel):
         if state["status"]:
             layout.label(text=state["status"], icon="SORTTIME")
         from . import auth
-        auth.draw(layout)
+        if not auth.draw(layout):
+            layout.separator()
+            auth.account_row(layout)
 
     def draw_composer(self, layout, context, run, draft_name):
         from . import editor

@@ -141,6 +141,11 @@ class CLAUDECHAT_PT_more(bpy.types.Panel):
         layout.separator()
         layout.label(text="Focar em", icon="RESTRICT_SELECT_OFF")
         targets.draw(layout, context, context.window_manager.claude_chat_target)
+        from . import auth
+        if auth.st["logged"]:
+            layout.separator()
+            layout.label(text="Conta", icon="USER")
+            auth.account_row(layout)
 
 
 class CLAUDECHAT_PT_panel(bpy.types.Panel):

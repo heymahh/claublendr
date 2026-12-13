@@ -51,6 +51,7 @@ def op_state(args):
         "busy": core.RUN.busy,
         "logged": auth.st["logged"],
         "login_open": auth.st["login_proc"] is not None,
+        "email": auth.st["email"],
         "target": ui.target_label(tgt) or "",
         "selection": len(bpy.context.view_layer.objects.selected) if tgt.usar_selecao else 0,
         "images": [os.path.basename(p).split("_", 1)[-1] for p in images.anexos],
@@ -148,6 +149,14 @@ def op_clear_target(args):
 def op_login(args):
     with bpy.context.temp_override(**_override()):
         bpy.ops.claude_janela.login()
+    return {}
+
+
+def op_logout(args):
+    if _core().RUN.busy:
+        raise RuntimeError("Espere o Claude terminar a resposta antes de sair")
+    if not auth.logout():
+        raise RuntimeError("Claude Code nao encontrado no PC")
     return {}
 
 

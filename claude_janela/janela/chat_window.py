@@ -214,6 +214,9 @@ class App:
                         activeforeground=TEXT, selectcolor=ACCENT, font=FONT)
         gmenu.add_checkbutton(label="Sempre por cima", variable=self.pin,
                               command=self.toggle_pin)
+        gmenu.add_separator()
+        self.gmenu, self.account_key = gmenu, None
+        self.update_account_menu(None, "")
         gear["menu"] = gmenu
         gear.pack(side="right")
         self.btn(h, "Nova conversa", self.new_chat, small=True).pack(side="right", padx=6)
@@ -225,6 +228,35 @@ class App:
                                  font=FONT_SMALL, padx=6, pady=3, cursor="hand2")
         self.target_x.bind("<Button-1>", lambda e: self.w.run("clear_target"))
         self.target_lbl.bind("<Button-1>", lambda e: self.open_target())
+
+    def update_account_menu(self, logged, email):
+        """Itens de conta no fim do menu da engrenagem: conta, Entrar ou Sair."""
+        key = (logged, email)
+        if key == self.account_key:
+            return
+        self.account_key = key
+        m = self.gmenu
+        m.delete(2, "end")  # 0 = Sempre por cima, 1 = separador
+        if logged:
+            m.add_command(label=email or "Conta conectada", state="disabled")
+            m.add_command(label="Sair da conta", command=self.logout)
+        elif logged is False:
+            m.add_command(label="Entrar com sua conta Claude", command=self.login)
+        else:
+            m.add_command(label="Verificando a conta...", state="disabled")
+
+    def logout(self):
+        from tkinter import messagebox
+        if self.state.get("busy"):
+            messagebox.showinfo("Claublendr", "Espere o Claude terminar a resposta antes de sair.",
+                                parent=self.root)
+            return
+        if messagebox.askyesno("Sair da conta",
+                               "Sair da sua conta do Claude neste computador?\n\n"
+                               "O Claude Code fica desconectado ate voce clicar em Entrar de novo.",
+                               parent=self.root):
+            self.w.run("logout", lambda d, e: e and messagebox.showerror(
+                "Claublendr", e, parent=self.root))
 
     def toggle_pin(self):
         self.root.attributes("-topmost", self.pin.get())
@@ -247,7 +279,7 @@ class App:
                                    wraplength=320, justify="center")
         self.login_hint.pack(pady=8)
         self.btn(f, "Entrar", self.login, accent=True).pack(pady=6, ipadx=20)
-        self.btn(f, "Ja entrei, verificar", lambda: self.w.run("check_login"),
+        self.btn(f, "J\u00e1 entrei, verificar", lambda: self.w.run("check_login"),
                  small=True).pack()
 
     def login(self):
@@ -599,6 +631,7 @@ class App:
         self.fails = 0
         self.state = st
         logged = st.get("logged")
+        self.update_account_menu(logged, st.get("email", ""))
         if logged is False:
             self.msg_frame.pack_forget()
             self.composer.pack_forget()

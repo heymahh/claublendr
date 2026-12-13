@@ -42,6 +42,29 @@ def check_status():
     threading.Thread(target=_check_worker, args=(exe,), daemon=True).start()
 
 
+def _logout_worker(exe):
+    try:
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        subprocess.run([exe, "auth", "logout"], env=rn.clean_env(),
+                       capture_output=True, timeout=30, creationflags=flags)
+    except Exception:  # noqa: BLE001
+        pass
+    st["email"] = ""
+    st["checking"] = False
+    check_status()
+
+
+def logout():
+    """Sai da conta do Claude Code (claude auth logout), em segundo plano."""
+    exe = _claude()
+    if not exe:
+        return False
+    st["logged"] = None
+    st["checking"] = True
+    threading.Thread(target=_logout_worker, args=(exe,), daemon=True).start()
+    return True
+
+
 def _poll_login():
     """Enquanto a janela de login estiver aberta, confere o status a cada 3 s."""
     from . import redraw
@@ -90,6 +113,38 @@ class CLAUDECHAT_OT_check_login(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class CLAUDECHAT_OT_logout(bpy.types.Operator):
+    bl_idname = "claude_chat.logout"
+    bl_label = "Sair da conta do Claude?"
+    bl_description = ("Desconecta a sua conta do Claude Code neste computador. "
+                      "Para usar de novo, clique em Entrar")
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_confirm(self, event)
+
+    def execute(self, context):
+        from . import RUN
+        if RUN.busy:
+            self.report({"WARNING"}, "Espere o Claude terminar a resposta antes de sair")
+            return {"CANCELLED"}
+        if not logout():
+            self.report({"ERROR"}, "Claude Code nao encontrado no PC")
+            return {"CANCELLED"}
+        bpy.app.timers.register(_redraw_later, first_interval=1.0)
+        return {"FINISHED"}
+
+
+def account_row(layout):
+    """Linha com a conta conectada e o botao Sair."""
+    if not st["logged"]:
+        return
+    row = layout.row(align=True)
+    sub = row.row(align=True)
+    sub.active = False
+    sub.label(text=st["email"] or "Conta conectada", icon="USER")
+    row.operator("claude_chat.logout", text="Sair", icon="QUIT", emboss=False)
+
+
 def _redraw_later():
     from . import redraw
     redraw()
@@ -120,4 +175,4 @@ def draw(layout):
     return True
 
 
-classes = (CLAUDECHAT_OT_login, CLAUDECHAT_OT_check_login)
+classes = (CLAUDECHAT_OT_login, CLAUDECHAT_OT_check_login, CLAUDECHAT_OT_logout)
