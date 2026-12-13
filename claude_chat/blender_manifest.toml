@@ -1,0 +1,18 @@
+schema_version = "1.0.0"
+
+id = "claude_chat"
+version = "1.0.0"
+name = "Clauber Painel"
+tagline = "Painel de chat que usa o Claude Code e mexe na cena via MCP"
+maintainer = "Mauricio"
+type = "add-on"
+blender_version_min = "5.1.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+tags = ["Development"]
+
+[permissions]
+files = "Guarda a conversa e a configuracao do MCP na pasta de configuracao do Blender"

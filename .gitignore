@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.zip
+conversa.json
+anexos/
+mcp.json

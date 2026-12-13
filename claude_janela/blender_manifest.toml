@@ -1,0 +1,19 @@
+schema_version = "1.0.0"
+
+id = "claude_janela"
+version = "1.0.0"
+name = "Clauber"
+tagline = "Janela de chat por cima do Blender que usa o Claude Code"
+maintainer = "Mauricio"
+type = "add-on"
+blender_version_min = "5.1.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+tags = ["Development"]
+
+[permissions]
+files = "Guarda a conversa e a configuracao do MCP na pasta de configuracao do Blender"
+network = "Servidor local (127.0.0.1) para a janela de chat conversar com o Blender"
