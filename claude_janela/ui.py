@@ -144,11 +144,11 @@ class CLAUDEJANELA_PT_more(bpy.types.Panel):
 
 
 class CLAUDEJANELA_PT_panel(bpy.types.Panel):
-    bl_label = "Clauber"
+    bl_label = "Claublendr"
     bl_idname = "CLAUDEJANELA_PT_panel"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "Clauber"
+    bl_category = "Claublendr"
 
     def draw_header(self, context):
         self.layout.label(text="", icon="LIGHT_SUN")
@@ -163,7 +163,7 @@ class CLAUDEJANELA_PT_panel(bpy.types.Panel):
         layout = self.layout
         row = layout.row()
         row.scale_y = 2.0
-        row.operator("claude_janela.open_window", text="Abrir janela do Clauber",
+        row.operator("claude_janela.open_window", text="Abrir janela do Claublendr",
                      icon="WINDOW")
         col = layout.column(align=True)
         col.active = False

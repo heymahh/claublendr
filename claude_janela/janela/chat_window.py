@@ -42,30 +42,49 @@ def call(op, **args):
     return res.get("data")
 
 
-def app_logo(size):
-    """Icone proprio do Clauber: quadrado arredondado com um cubo e uma faisca."""
-    from PIL import Image, ImageDraw, ImageTk
-    big = size * 4  # desenha grande e reduz, para ficar com borda suave
+def logo_image(size):
+    """Logo do Claublendr: balao de conversa com um cubo 3D e uma faisca."""
+    from PIL import Image, ImageDraw
+    S = 8
+    big = size * S
     img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    # balao: gradiente laranja recortado pela mascara do balao com rabinho
+    mask = Image.new("L", (big, big), 0)
+    m = ImageDraw.Draw(mask)
+    m.rounded_rectangle([0, 0, big - 1, big * 0.84], radius=big * 0.26, fill=255)
+    m.polygon([(big * 0.16, big * 0.70), (big * 0.42, big * 0.80), (big * 0.10, big * 0.99)], fill=255)
+    grad = Image.new("RGBA", (1, big))
+    top, bot = (244, 154, 108), (196, 82, 52)
+    for y in range(big):
+        t = y / (big - 1)
+        grad.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)) + (255,))
+    img.paste(grad.resize((big, big)), (0, 0), mask)
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, big - 1, big - 1], radius=big * 0.24, fill=ACCENT)
-    w = max(2, int(big * 0.07))
-    cx, cy, s = big * 0.44, big * 0.56, big * 0.24  # cubo isometrico
-    top = (cx, cy - s)
-    left_t, right_t = (cx - s * 0.87, cy - s / 2), (cx + s * 0.87, cy - s / 2)
-    mid = (cx, cy)
-    left_b, right_b = (cx - s * 0.87, cy + s / 2), (cx + s * 0.87, cy + s / 2)
-    bot = (cx, cy + s)
-    white = (255, 255, 255, 255)
-    d.line([top, right_t, right_b, bot, left_b, left_t, top], fill=white, width=w, joint="curve")
-    d.line([left_t, mid, right_t], fill=white, width=w, joint="curve")
-    d.line([mid, bot], fill=white, width=w)
-    sx, sy, r = big * 0.76, big * 0.24, big * 0.13  # faisca de 4 pontas
-    d.polygon([(sx, sy - r), (sx + r * 0.28, sy - r * 0.28), (sx + r, sy),
-               (sx + r * 0.28, sy + r * 0.28), (sx, sy + r), (sx - r * 0.28, sy + r * 0.28),
-               (sx - r, sy), (sx - r * 0.28, sy - r * 0.28)], fill=white)
-    img = img.resize((size, size), Image.LANCZOS)
-    return ImageTk.PhotoImage(img)
+    # cubo isometrico com tres faces de tons diferentes
+    cx, cy, s = big * 0.45, big * 0.44, big * 0.25
+    k = 0.866
+    T = (cx, cy - s); L = (cx - s * k, cy - s / 2); R = (cx + s * k, cy - s / 2)
+    M = (cx, cy); LB = (cx - s * k, cy + s / 2); RB = (cx + s * k, cy + s / 2); B = (cx, cy + s)
+    d.polygon([T, R, M, L], fill=(255, 255, 255, 255))
+    d.polygon([L, M, B, LB], fill=(255, 226, 210, 255))
+    d.polygon([M, R, RB, B], fill=(255, 196, 170, 255))
+    # faisca de 4 pontas no canto
+    sx, sy, r = big * 0.78, big * 0.20, big * 0.11
+    q = 0.22
+    d.polygon([(sx, sy - r), (sx + r * q, sy - r * q), (sx + r, sy), (sx + r * q, sy + r * q),
+               (sx, sy + r), (sx - r * q, sy + r * q), (sx - r, sy), (sx - r * q, sy - r * q)],
+              fill=(255, 255, 255, 255))
+    sx, sy, r = big * 0.84, big * 0.42, big * 0.045
+    d.polygon([(sx, sy - r), (sx + r * q, sy - r * q), (sx + r, sy), (sx + r * q, sy + r * q),
+               (sx, sy + r), (sx - r * q, sy + r * q), (sx - r, sy), (sx - r * q, sy - r * q)],
+              fill=(255, 255, 255, 230))
+    return img.resize((size, size), Image.LANCZOS)
+
+
+def app_logo(size):
+    from PIL import ImageTk
+    return ImageTk.PhotoImage(logo_image(size))
+
 
 class ThinScrollbar(tk.Canvas):
     """Barra de rolagem fina e discreta: some quando nao precisa e clareia no hover."""
@@ -150,7 +169,7 @@ class App:
         self.bubbles = []
         self.state = {}
         self.fails = 0
-        root.title("Clauber")
+        root.title("Claublendr")
         root.configure(bg=BG)
         sw = root.winfo_screenwidth()
         root.geometry("440x680+%d+80" % (sw - 500))
@@ -159,7 +178,7 @@ class App:
         self.build_header()
         foot = tk.Frame(self.root, bg=BG)
         foot.pack(side="bottom", fill="x", padx=14, pady=(0, 6))
-        tk.Label(foot, text="Clauber by Mauricio Steiguer @heymahh",
+        tk.Label(foot, text="Claublendr by Mauricio Steiguer @heymahh",
                  bg=BG, fg=MUTED, font=("Segoe UI", 8)).pack(side="bottom", pady=(4, 0))
         coffee = tk.Label(foot, text="\u2615 Buy me a coffee", bg="#FFDD00", fg="#000000",
                           font=("Segoe UI Semibold", 8), padx=8, pady=2, cursor="hand2")
@@ -182,9 +201,9 @@ class App:
             self.small_logo = app_logo(16)
             self.root.iconphoto(True, self.icon)
             tk.Label(h, image=self.logo, bg=BG).pack(side="left", padx=(0, 8))
-            title = "Clauber"
+            title = "Claublendr"
         except Exception:  # noqa: BLE001 (sem Pillow: usa o simbolo de texto)
-            title = "Clauber"
+            title = "Claublendr"
         tk.Label(h, text=title, bg=BG, fg=TEXT, font=("Segoe UI Semibold", 14)
                  ).pack(side="left")
         self.pin = tk.BooleanVar(value=True)

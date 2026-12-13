@@ -144,11 +144,11 @@ class CLAUDECHAT_PT_more(bpy.types.Panel):
 
 
 class CLAUDECHAT_PT_panel(bpy.types.Panel):
-    bl_label = "Clauber"
+    bl_label = "Claublendr"
     bl_idname = "CLAUDECHAT_PT_panel"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "Clauber Painel"
+    bl_category = "Claublendr Painel"
 
     def draw_header(self, context):
         self.layout.label(text="", icon="LIGHT_SUN")

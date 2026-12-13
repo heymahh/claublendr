@@ -2,7 +2,7 @@ schema_version = "1.0.0"
 
 id = "claude_janela"
 version = "1.0.0"
-name = "Clauber"
+name = "Claublendr"
 tagline = "Janela de chat por cima do Blender que usa o Claude Code"
 maintainer = "Mauricio"
 type = "add-on"

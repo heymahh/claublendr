@@ -2,7 +2,7 @@ schema_version = "1.0.0"
 
 id = "claude_chat"
 version = "1.0.0"
-name = "Clauber Painel"
+name = "Claublendr Painel"
 tagline = "Painel de chat que usa o Claude Code e mexe na cena via MCP"
 maintainer = "Mauricio"
 type = "add-on"
