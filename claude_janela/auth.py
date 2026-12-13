@@ -115,7 +115,7 @@ def draw(layout):
     row = box.row()
     row.scale_y = 1.6
     row.operator("claude_janela.login", text="Entrar", icon="URL")
-    box.operator("claude_janela.check_login", text="Ja entrei, verificar", icon="FILE_REFRESH",
+    box.operator("claude_janela.check_login", text="Já entrei, verificar", icon="FILE_REFRESH",
                  emboss=False)
     return True
 

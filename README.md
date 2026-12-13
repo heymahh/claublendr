@@ -31,7 +31,7 @@ Os dois usam o mesmo motor. Você pode instalar um ou os dois.
 
 - **Blender 5.1 ou mais novo** (testado no 5.3).
 - **Add-on oficial "MCP" da Blender Lab** ativado no Blender, e a extensão **Blender** instalada no app Claude Desktop. Veja <https://www.blender.org/lab/mcp-server/>.
-- **Claude Code** instalado (`npm install -g @anthropic-ai/claude-code`) e uma assinatura do Claude.
+- **Uma assinatura do Claude** (Pro ou Max) e o **Claude Code** instalado. Veja o passo a passo em [Entrar na sua conta](#entrar-na-sua-conta).
 - Só para o Claublendr (janela): **Python 3 para Windows** com tkinter (o instalador do python.org já traz). O Pillow é opcional e serve para colar imagens e desenhar o ícone.
 
 Por enquanto o plugin foi feito e testado só no **Windows**.
@@ -41,7 +41,27 @@ Por enquanto o plugin foi feito e testado só no **Windows**.
 1. Baixe este repositório e compacte a pasta do add-on que quiser (`claude_janela` ou `claude_chat`) num `.zip`.
 2. No Blender: **Edit › Preferences › Get Extensions › ▾ › Install from Disk...** e escolha o `.zip`.
 3. No 3D Viewport, aperte **N** e abra a aba do add-on.
-4. Na primeira vez, clique em **Entrar** para conectar sua conta do Claude. O navegador abre o login da sua assinatura.
+4. Na primeira vez, entre na sua conta do Claude (veja abaixo).
+
+## Entrar na sua conta
+
+O Claublendr não pede senha nem chave. Ele usa o login do Claude Code, o programa oficial da Anthropic que roda o Claude no seu computador.
+
+1. **Instale o Claude Code.** Abra o PowerShell (menu Iniciar, digite "PowerShell") e cole este comando:
+
+   ```powershell
+   irm https://claude.ai/install.ps1 | iex
+   ```
+
+   Espere terminar. A instalação fica um tempo sem mostrar nada, então não feche a janela. Quem já usa Node.js também pode instalar com `npm install -g @anthropic-ai/claude-code`.
+2. **Reabra o Blender** e abra a aba **Claublendr** (tecla **N** no 3D Viewport).
+3. Se você ainda não estiver conectado, a aba mostra o cartão "Conecte sua conta do Claude". Clique em **Entrar**.
+4. Abre uma janela preta e, logo depois, o navegador, na página de login do Claude. Entre com a mesma conta da sua assinatura e autorize o acesso.
+5. Volte ao Blender. O plugin confere sozinho a cada 3 segundos e, quando der certo, o cartão some. Se não sumir, clique em **Já entrei, verificar**.
+
+Você só faz isso uma vez. O login fica guardado pelo próprio Claude Code no seu computador, nunca no plugin nem no arquivo do Blender. Se você já usa o Claude Code e está logado nele, o Claublendr já funciona sem nenhum passo.
+
+Mais detalhes e solução de problemas na [documentação do Claude Code](https://code.claude.com/docs/en/setup).
 
 ## Como funciona
 
