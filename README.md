@@ -10,14 +10,9 @@ Por Mauricio Steiguer ([@heymahh](https://buymeacoffee.com/heymahh)).
 
 ![Janela do Claublendr por cima do Blender, corrigindo uma faixa de luz que atravessava um armário](docs/screenshot.png)
 
-## Dois add-ons
+## Como é
 
-| Add-on | Onde aparece | Como você escreve |
-|---|---|---|
-| **Claublendr** (`claude_janela`) | Aba "Claublendr" na barra lateral (N) do 3D Viewport | Abre uma janela própria, que fica por cima do Blender, com caixa de texto de verdade, balões de conversa, colar imagem (Ctrl+V) e anexos |
-| **Claublendr Painel** (`claude_chat`) | Aba "Claublendr Painel" na barra lateral (N) | Tudo dentro do painel do Blender |
-
-Os dois usam o mesmo motor. Você pode instalar um ou os dois.
+No 3D Viewport, aperte **N** e abra a aba **Claublendr**. O botão abre uma janela própria, que fica por cima do Blender, com caixa de texto de verdade, balões de conversa, colar imagem (Ctrl+V) e anexos.
 
 ## O que dá para fazer
 
@@ -32,15 +27,15 @@ Os dois usam o mesmo motor. Você pode instalar um ou os dois.
 - **Blender 5.1 ou mais novo** (testado no 5.3).
 - **Add-on oficial "MCP" da Blender Lab** ativado no Blender, e a extensão **Blender** instalada no app Claude Desktop. Veja <https://www.blender.org/lab/mcp-server/>.
 - **Uma assinatura do Claude** (Pro ou Max) e o **Claude Code** instalado. Veja o passo a passo em [Entrar na sua conta](#entrar-na-sua-conta).
-- Só para o Claublendr (janela): **Python 3 para Windows** com tkinter (o instalador do python.org já traz). O Pillow é opcional e serve para colar imagens e desenhar o ícone.
+- **Python 3 para Windows** com tkinter (o instalador do python.org já traz). O Pillow é opcional e serve para colar imagens e desenhar o ícone.
 
 Por enquanto o plugin foi feito e testado só no **Windows**.
 
 ## Instalação
 
-1. Baixe este repositório e compacte a pasta do add-on que quiser (`claude_janela` ou `claude_chat`) num `.zip`.
+1. Baixe este repositório e compacte a pasta `claude_janela` num `.zip`.
 2. No Blender: **Edit › Preferences › Get Extensions › ▾ › Install from Disk...** e escolha o `.zip`.
-3. No 3D Viewport, aperte **N** e abra a aba do add-on.
+3. No 3D Viewport, aperte **N** e abra a aba **Claublendr**.
 4. Na primeira vez, entre na sua conta do Claude (veja abaixo).
 
 ## Entrar na sua conta
@@ -67,11 +62,11 @@ Mais detalhes e solução de problemas na [documentação do Claude Code](https:
 
 ## Como funciona
 
-O add-on roda o Claude Code em segundo plano (`claude -p`), com o login da sua assinatura e acesso apenas às ferramentas do servidor MCP do Blender e à pesquisa na internet. O Blender continua funcionando enquanto o Claude responde.
+O Claublendr roda o Claude Code em segundo plano (`claude -p`), com o login da sua assinatura e acesso apenas às ferramentas do servidor MCP do Blender e à pesquisa na internet. O Blender continua funcionando enquanto o Claude responde.
 
-No Claublendr, a janela é um programa separado (tkinter) que conversa com o Blender por um servidor local em `127.0.0.1`, protegido por um token gerado a cada abertura.
+A janela é um programa separado (tkinter) que conversa com o Blender por um servidor local em `127.0.0.1`, protegido por um token gerado a cada abertura.
 
-A conversa fica salva na pasta de configuração do Blender (`config/claude_chat` ou `config/claude_janela`), nunca no repositório.
+A conversa fica salva na pasta de configuração do Blender (`config/claude_janela`), nunca no repositório.
 
 ## Apoie
 
